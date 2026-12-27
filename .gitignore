@@ -1,0 +1,25 @@
+# secrets: never commit these
+.env
+secrets/*
+!secrets/.gitkeep
+*.p8
+*.pem
+*.tfvars
+!terraform.tfvars.example
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# python, dbt, airflow
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dbt/cdebite/target/
+dbt/cdebite/logs/
+dbt/cdebite/dbt_packages/
+dbt/cdebite/.user.yml
+logs/
+.DS_Store

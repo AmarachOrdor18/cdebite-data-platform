@@ -1,0 +1,7 @@
+boto3
+gspread
+psycopg2-binary
+pyarrow
+snowflake-connector-python
+pytest
+ruff

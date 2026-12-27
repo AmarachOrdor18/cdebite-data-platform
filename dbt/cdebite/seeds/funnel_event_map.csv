@@ -1,0 +1,6 @@
+event_name,step_number,step_name
+app_opened,1,Opened app
+restaurant_viewed,2,Viewed restaurant
+item_added,3,Added to cart
+checkout_started,4,Started checkout
+order_placed,5,Placed order

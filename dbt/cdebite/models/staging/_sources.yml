@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'CDEBITE') }}"
+    schema: RAW
+    tables:
+      - name: users
+      - name: restaurants
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: couriers
+      - name: app_events
+      - name: driver_gps_pings
+      - name: courier_shifts
+      - name: marketing_promos
+      - name: commission_contracts
+      - name: support_refunds

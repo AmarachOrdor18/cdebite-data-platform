@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  airflow:
+    build: .
+    image: ${DOCKERHUB_IMAGE:-cdebite-data-platform}:latest
+    command: standalone
+    env_file: .env
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # Local use only: no login screen. The port below is only open to this computer.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/secrets/google_service_account.json
+      SNOWFLAKE_PRIVATE_KEY_PATH: /opt/airflow/secrets/snowflake_key.p8
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./ingestion:/opt/airflow/ingestion
+      - ./dbt:/opt/airflow/dbt
+      - ./tests:/opt/airflow/tests
+      - ./secrets:/opt/airflow/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dashboard:
+    # Starts only when you ask for it: docker compose up -d --build dashboard
+    profiles: ["dashboard"]
+    build: ./dashboard
+    env_file: .env
+    environment:
+      SNOWFLAKE_PRIVATE_KEY_PATH: /run/snowflake_key.p8
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./dashboard:/app
+      - ./secrets/snowflake_key.p8:/run/snowflake_key.p8:ro
+
+volumes:
+  airflow_db:

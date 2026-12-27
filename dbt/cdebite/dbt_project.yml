@@ -1,0 +1,32 @@
+name: cdebite
+version: "1.0.0"
+profile: cdebite
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  cdebite:
+    staging:
+      +schema: STAGING
+      +materialized: view
+    intermediate:
+      +schema: INTERMEDIATE
+      +materialized: view
+    marts:
+      +schema: MARTS
+      +materialized: table
+
+seeds:
+  cdebite:
+    +schema: STAGING
+
+# Business rules. Change them here and every model follows.
+vars:
+  successful_payment_statuses: ["success", "successful", "succeeded", "paid", "completed", "captured"]
+  late_after_mins: 45          # an order slower than this counts as late
+  transit_limit_mins: 20       # courier time above this is a transit delay
+  acceptance_limit_mins: 5     # wait above this before cooking starts is an acceptance delay
+  peak_hours: [12, 13, 19, 20, 21]

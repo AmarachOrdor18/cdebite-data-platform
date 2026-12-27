@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: dim_customer
+    description: One row per customer, with no personal details
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+  - name: dim_restaurant
+    columns:
+      - name: restaurant_id
+        data_tests: [unique, not_null]
+  - name: dim_restaurant_contract
+    description: Commission history. One row per restaurant and contract period.
+    columns:
+      - name: contract_id
+        data_tests: [unique, not_null]
+  - name: dim_courier
+    columns:
+      - name: courier_id
+        data_tests: [unique, not_null]
+  - name: dim_promo
+    columns:
+      - name: promo_code
+        data_tests: [unique, not_null]
+  - name: fct_orders
+    description: One row per order with its money and its timing
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments: { to: ref('dim_date'), field: date_key }
+      - name: net_contribution_margin
+        description: >
+          Commission + delivery fee - discount - approved refunds - share of shift pay - peak bonus.
+          Delivered orders only. Card fees are not included because no source has them.
+        data_tests:
+          - not_null:
+              config: { where: "is_delivered", severity: warn }
+  - name: fct_order_items
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+  - name: fct_courier_shifts
+    columns:
+      - name: shift_id
+        data_tests: [unique, not_null]
+  - name: fct_app_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: mart_order_profitability
+    description: Which orders make money, by day, city, cuisine, peak hour and promo use
+  - name: mart_delivery_performance
+    description: Where the time goes, and the main reason for each late order
+  - name: mart_shift_coverage
+    description: Couriers on shift against orders placed, by city and hour
+  - name: mart_promo_performance
+    description: Repeat customers against one-time customers for each promo code
+    columns:
+      - name: promo_code
+        data_tests: [unique, not_null]
+  - name: mart_funnel_daily
+    description: Sessions that reached each step from opening the app to ordering
+  - name: mart_payment_reconciliation
+    description: Orders where the systems disagree
+    columns:
+      - name: order_id
+        data_tests: [unique]

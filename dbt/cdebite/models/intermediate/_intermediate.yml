@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_order_payments
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: int_order_refunds
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: int_order_courier_cost
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: int_order_gps
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]

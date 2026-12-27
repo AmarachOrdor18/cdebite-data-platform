@@ -1,0 +1,6 @@
+lake_bucket            = "cdebite-lake-yourname"
+source_bucket          = "cdebite-source-yourname"
+bootcamp_user_arn      = "arn:aws:iam::BOOTCAMP_ACCOUNT_ID:user/YOUR_BOOTCAMP_USER"
+snowflake_organization = "MYORG"
+snowflake_account      = "MYACCOUNT"
+snowflake_admin_user   = "YOUR_LOGIN_NAME"
