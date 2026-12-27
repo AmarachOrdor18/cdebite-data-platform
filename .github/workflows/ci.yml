@@ -50,4 +50,10 @@ jobs:
       - uses: hashicorp/setup-terraform@v4
       - run: terraform fmt -check
       - run: terraform init -backend=false
+      - name: Make throwaway keys, because the real ones are never on GitHub
+        run: |
+          mkdir -p ../secrets
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out ../secrets/snowflake_key.p8
+          openssl pkey -in ../secrets/snowflake_key.p8 -pubout -out ../secrets/snowflake_key.pub
       - run: terraform validate
+      
